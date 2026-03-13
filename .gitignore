@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual environments (including venv infrastructure leaked to project root)
+.venv/
+venv/
+bin/
+lib/
+lib64
+include/
+share/
+pyvenv.cfg
+insightface/
+
+# Database
+*.db
+
+# Models (downloaded at runtime)
+models/
+
+# Data directories
+data/celebrities/
+data/camera_refs/
+data/uploads/
+data/api_uploads/
+data/hf/
+
+# Test/runtime output files
+.pytest_cache/
+out.txt
+test_output.txt
+test_layer2_out.txt
+inversion_test.txt
+labels.txt
+report.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Claude memory
+.claude/

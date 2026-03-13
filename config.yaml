@@ -1,0 +1,46 @@
+# ── Deepfake Detector Configuration ──────────────────────────────
+
+database:
+  path: "deepfake_detector.db"
+
+# ── Layer 1: Identity Detection ──────────────────────────────────
+layer1_identity:
+  # InsightFace model pack (auto-downloaded on first run)
+  model_name: "buffalo_l"
+  det_size: [640, 640]
+  # Cosine similarity threshold for positive celebrity match
+  similarity_threshold: 0.4
+
+# ── Layer 2: AI Artifact Detection ───────────────────────────────
+layer2_artifact:
+  # Pretrained deepfake detection model from HuggingFace
+  # Downloads automatically on first run (~350MB for ViT-Base)
+  # Set to null to disable and use only supplementary detectors
+  pretrained_model_id:
+    - "dima806/deepfake_vs_real_image_detection"
+    - "buildborderless/CommunityForensics-DeepfakeDet-ViT"  # New Vision Transformer model
+    - "prithivMLmods/Deep-Fake-Detector-v2-Model"
+  # GAN detection — CLIP ViT-L/14 zero-shot + optional linear probe
+  gan_probe_weights: "hf://canemirbora/verifai-models/modern_ai_detector.pt"
+  # Faceswap detection (Xception backbone — FaceForensics++ standard)
+  xception_weights_path: "models/xception_faceswap.pth"
+
+# ── Layer 3: PRNU Camera Authenticity ────────────────────────────
+layer3_prnu:
+  # Wavelet family for denoising
+  wavelet: "db4"
+  # Decomposition levels
+  levels: 4
+  # PCE threshold: values above this suggest real camera source
+  pce_threshold: 60.0
+  # Minimum image dimension for reliable PRNU analysis
+  min_dimension: 256
+
+# ── Fusion ───────────────────────────────────────────────────────
+fusion:
+  weights:
+    artifact: 0.7
+    prnu: 0.3
+  thresholds:
+    deepfake: 0.7
+    suspicious: 0.4

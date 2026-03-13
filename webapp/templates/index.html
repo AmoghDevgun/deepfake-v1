@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deepfake Detector</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="backdrop"></div>
+  <main class="app">
+    <header class="hero">
+      <div class="badge">3‑Layer Pipeline</div>
+      <h1>Deepfake Detector</h1>
+      <p>Upload an image and get a clean, human‑readable report—no extra noise.</p>
+    </header>
+
+    <section class="card">
+      <form class="upload" method="post" enctype="multipart/form-data">
+        <label class="file">
+          <span>Select image</span>
+          <input type="file" name="image" accept="image/*" required />
+        </label>
+        <button type="submit">Run Detection</button>
+      </form>
+
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% endif %}
+
+      {% if report_text %}
+        <div class="output">
+          <div class="output-header">
+            <span>Detection Report</span>
+            {% if filename %}
+              <span class="filename">{{ filename }}</span>
+            {% endif %}
+          </div>
+          <pre>{{ report_text }}</pre>
+        </div>
+      {% else %}
+        <div class="placeholder">
+          The report will appear here after you upload an image.
+        </div>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

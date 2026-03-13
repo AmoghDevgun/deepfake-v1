@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepfake-detector"
+version = "0.1.0"
+description = "3-layer celebrity deepfake detection: identity verification, AI artifact detection, and PRNU camera authenticity"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.1",
+    "insightface>=0.7",
+    "onnxruntime>=1.16",
+    "opencv-python-headless>=4.8",
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "Pillow>=10.0",
+    "PyWavelets>=1.5",
+    "pyyaml>=6.0",
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "timm>=0.9",
+    "flask>=3.0",
+]
+
+[project.scripts]
+deepfake-detect = "src.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
