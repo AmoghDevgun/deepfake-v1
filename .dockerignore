@@ -1,0 +1,40 @@
+# Virtual env / system dirs leaked to project root
+.venv/
+bin/
+lib/
+lib64/
+include/
+share/
+pyvenv.cfg
+insightface/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Runtime data & outputs
+deepfake_detector.db
+data/api_uploads/
+data/uploads/
+data/hf/
+out.txt
+test_output.txt
+test_layer2_out.txt
+inversion_test.txt
+labels.txt
+report.json
+
+# Test files
+test/
+tests/
+*.py.bak
+
+# Dev tools
+.vscode/
+.idea/
+.git/
+.claude/
+
+# Models (downloaded at runtime via volume)
+models/

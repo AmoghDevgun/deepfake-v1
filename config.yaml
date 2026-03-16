@@ -1,7 +1,7 @@
 # ── Deepfake Detector Configuration ──────────────────────────────
 
 database:
-  path: "deepfake_detector.db"
+  path: "data/deepfake_detector.db"
 
 # ── Layer 1: Identity Detection ──────────────────────────────────
 layer1_identity:

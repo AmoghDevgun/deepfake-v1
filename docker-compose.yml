@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    restart: always
+    ports:
+      - "5000:5000"
+    volumes:
+      # Persist SQLite database and any uploaded data
+      - ./data:/app/data
+      # Cache HuggingFace + InsightFace model downloads across restarts/rebuilds
+      - model_cache:/root/.cache
+      - insightface_cache:/root/.insightface
+    environment:
+      - PORT=5000
+      # Set DEBUG=1 only for local troubleshooting
+      - DEBUG=0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s   # allow time for model loading on first start
+
+volumes:
+  model_cache:
+  insightface_cache:
